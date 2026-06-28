@@ -1,0 +1,2581 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Up Link | Campanhas virais para marcas que criam comunidade</title>
+    <meta
+      name="description"
+      content="Com a Up Link, sua marca cria campanhas virais, engaja a audiência com gamificação e transforma seguidores em embaixadores."
+    />
+    <style>
+      :root {
+        --purple: #6817f4;
+        --purple-2: #8b22f4;
+        --purple-3: #9b28ff;
+        --lilac: #f6efff;
+        --lilac-2: #efe1ff;
+        --ink: #08080d;
+        --ink-2: #15151d;
+        --graphite: #202027;
+        --muted: #686873;
+        --line: #e8e4ef;
+        --white: #ffffff;
+        --lime: #e8ff3d;
+        --soft-shadow: 0 24px 70px rgba(24, 15, 45, 0.12);
+        --deep-shadow: 0 30px 90px rgba(28, 10, 60, 0.22);
+        --container: 1220px;
+        --radius-lg: 28px;
+        --radius-md: 22px;
+        --radius-sm: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--graphite);
+        background: var(--white);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      .page {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .container {
+        width: min(calc(100% - 40px), var(--container));
+        margin: 0 auto;
+      }
+
+      .nav-shell {
+        position: fixed;
+        z-index: 50;
+        top: 18px;
+        left: 0;
+        right: 0;
+        pointer-events: none;
+      }
+
+      .navbar {
+        pointer-events: auto;
+        width: min(calc(100% - 32px), 1060px);
+        min-height: 70px;
+        margin: 0 auto;
+        padding: 10px 12px 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border: 1px solid rgba(232, 228, 239, 0.9);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 16px 48px rgba(16, 9, 35, 0.12);
+        backdrop-filter: blur(22px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 1.26rem;
+        white-space: nowrap;
+      }
+
+      .brand-logo {
+        width: 118px;
+        height: auto;
+        display: block;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: #4c4a55;
+        font-size: 0.94rem;
+        font-weight: 650;
+      }
+
+      .nav-links a {
+        padding: 12px 14px;
+        border-radius: 999px;
+        transition:
+          color 180ms ease,
+          background 180ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--purple);
+        background: var(--lilac);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        color: var(--white);
+        background: var(--ink);
+        cursor: pointer;
+      }
+
+      .menu-toggle svg,
+      .icon svg,
+      .step-icon svg,
+      .reward-icon svg,
+      .audience-icon svg,
+      .flow-card-icon svg,
+      .btn svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+
+      .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: 999px;
+        color: var(--white);
+        background: var(--purple);
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 14px 30px rgba(104, 23, 244, 0.26);
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        background: var(--purple-2);
+        box-shadow: 0 18px 38px rgba(104, 23, 244, 0.34);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn.dark {
+        background: var(--ink);
+        box-shadow: 0 14px 30px rgba(8, 8, 13, 0.2);
+      }
+
+      .btn.dark:hover {
+        background: #232333;
+      }
+
+      .btn.light {
+        color: var(--ink);
+        background: var(--white);
+        box-shadow: 0 14px 30px rgba(255, 255, 255, 0.18);
+      }
+
+      .btn.lime {
+        color: var(--ink);
+        background: var(--lime);
+        box-shadow: 0 16px 36px rgba(232, 255, 61, 0.18);
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .btn .whatsapp-icon {
+        width: 22px;
+        height: 22px;
+        color: currentColor;
+        flex: 0 0 auto;
+      }
+
+      .btn.dark .whatsapp-icon,
+      .btn.dark .whatsapp-icon path {
+        color: #ffffff;
+        stroke: none;
+        fill: #ffffff;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 980px;
+        padding: 158px 0 86px;
+        background:
+          linear-gradient(rgba(104, 23, 244, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(104, 23, 244, 0.05) 1px, transparent 1px),
+          linear-gradient(180deg, #ffffff 0%, #fbf8ff 54%, #f3e8ff 100%);
+        background-size:
+          42px 42px,
+          42px 42px,
+          auto;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(110deg, transparent 0 15%, rgba(104, 23, 244, 0.08) 15.2% 15.6%, transparent 15.8% 100%),
+          linear-gradient(63deg, transparent 0 66%, rgba(232, 255, 61, 0.3) 66.2% 66.6%, transparent 66.8% 100%);
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 36px;
+        padding: 7px 14px;
+        border: 1px solid rgba(104, 23, 244, 0.16);
+        border-radius: 999px;
+        color: var(--purple);
+        background: rgba(255, 255, 255, 0.75);
+        font-size: 0.88rem;
+        font-weight: 800;
+        box-shadow: 0 12px 32px rgba(104, 23, 244, 0.08);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 0 0 0 5px rgba(232, 255, 61, 0.25);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        width: min(100%, 1080px);
+        margin: 25px auto 22px;
+        color: var(--ink);
+        font-size: clamp(3.1rem, 7.1vw, 5.55rem);
+        line-height: 0.96;
+        font-weight: 880;
+        letter-spacing: 0;
+      }
+
+      .text-gradient {
+        color: var(--purple);
+      }
+
+      .hero-copy {
+        width: min(100%, 760px);
+        margin: 0 auto 30px;
+        color: #555462;
+        font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+        line-height: 1.58;
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .cta-note {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+        font-weight: 650;
+      }
+
+      .hero-visual {
+        position: relative;
+        width: min(100%, 1120px);
+        min-height: 520px;
+        margin: 56px auto 0;
+      }
+
+      .connection-lines {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        opacity: 0.88;
+      }
+
+      .connection-lines path {
+        stroke-dasharray: 10 12;
+        animation: dash 14s linear infinite;
+      }
+
+      @keyframes dash {
+        to {
+          stroke-dashoffset: -180;
+        }
+      }
+
+      .dashboard {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 760px);
+        margin: 0 auto;
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 34px;
+        background: rgba(255, 255, 255, 0.68);
+        box-shadow: var(--deep-shadow);
+        backdrop-filter: blur(20px);
+      }
+
+      .dashboard-window {
+        overflow: hidden;
+        border: 1px solid #ede7f7;
+        border-radius: 24px;
+        background: #ffffff;
+      }
+
+      .window-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 58px;
+        padding: 0 20px;
+        border-bottom: 1px solid #f0edf5;
+      }
+
+      .window-dots {
+        display: flex;
+        gap: 7px;
+      }
+
+      .window-dots i {
+        width: 10px;
+        height: 10px;
+        display: block;
+        border-radius: 50%;
+        background: #ddd7e8;
+      }
+
+      .window-dots i:nth-child(1) {
+        background: #ff6b9c;
+      }
+
+      .window-dots i:nth-child(2) {
+        background: #e8ff3d;
+      }
+
+      .window-dots i:nth-child(3) {
+        background: #6817f4;
+      }
+
+      .window-title {
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-weight: 850;
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 16px;
+        padding: 18px;
+      }
+
+      .campaign-card {
+        min-height: 330px;
+        padding: 22px;
+        border-radius: var(--radius-md);
+        color: var(--white);
+        background:
+          linear-gradient(135deg, rgba(232, 255, 61, 0.2), transparent 34%),
+          linear-gradient(140deg, #6817f4 0%, #8f22f4 58%, #22113f 100%);
+        text-align: left;
+      }
+
+      .mock-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .mock-label i,
+      .signal i {
+        width: 7px;
+        height: 7px;
+        display: inline-block;
+        border-radius: 50%;
+        background: var(--lime);
+      }
+
+      .campaign-card h3 {
+        margin: 22px 0 12px;
+        font-size: clamp(1.9rem, 3vw, 2.55rem);
+        line-height: 1.02;
+        letter-spacing: 0;
+      }
+
+      .campaign-card p {
+        max-width: 330px;
+        margin-bottom: 24px;
+        color: rgba(255, 255, 255, 0.78);
+        line-height: 1.55;
+      }
+
+      .progress-wrap {
+        display: grid;
+        gap: 12px;
+      }
+
+      .progress-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 0.86rem;
+        font-weight: 750;
+      }
+
+      .bar {
+        height: 12px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--lime);
+        animation: fill 2.6s ease both;
+      }
+
+      @keyframes fill {
+        from {
+          width: 12%;
+        }
+      }
+
+      .side-stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .ranking-card,
+      .market-card,
+      .mini-panel {
+        padding: 18px;
+        border: 1px solid #eee8f7;
+        border-radius: 22px;
+        background: #fbf9ff;
+        text-align: left;
+      }
+
+      .ranking-card h4,
+      .market-card h4 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 14px;
+        color: var(--ink);
+        font-size: 1rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        min-height: 28px;
+        align-items: center;
+        padding: 0 10px;
+        border-radius: 999px;
+        color: var(--purple);
+        background: #efe3ff;
+        font-size: 0.74rem;
+        font-weight: 850;
+      }
+
+      .rank-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .rank-item {
+        display: grid;
+        grid-template-columns: 30px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        color: var(--graphite);
+        font-size: 0.9rem;
+        font-weight: 750;
+      }
+
+      .avatar {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--white);
+        background: var(--purple);
+        font-size: 0.75rem;
+        font-weight: 900;
+      }
+
+      .rank-item:nth-child(2) .avatar {
+        background: var(--ink);
+      }
+
+      .rank-item:nth-child(3) .avatar {
+        color: var(--ink);
+        background: var(--lime);
+      }
+
+      .points {
+        color: var(--purple);
+        font-size: 0.82rem;
+      }
+
+      .market-row {
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .reward-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        color: var(--purple);
+        background: #efe3ff;
+      }
+
+      .reward-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .market-row strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+      }
+
+      .market-row span {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .float-card {
+        position: absolute;
+        z-index: 2;
+        display: grid;
+        gap: 3px;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.84);
+        box-shadow: var(--soft-shadow);
+        backdrop-filter: blur(18px);
+        text-align: left;
+        animation: float 5s ease-in-out infinite;
+      }
+
+      .float-card strong {
+        color: var(--ink);
+        font-size: 1.05rem;
+      }
+
+      .float-card span {
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 720;
+      }
+
+      .float-card.one {
+        top: 54px;
+        left: 0;
+      }
+
+      .float-card.two {
+        right: 12px;
+        top: 150px;
+        animation-delay: -1.5s;
+      }
+
+      .float-card.three {
+        left: 88px;
+        bottom: 24px;
+        animation-delay: -2.8s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .section {
+        position: relative;
+        padding: 118px 0;
+      }
+
+      .section.lilac {
+        background: var(--lilac);
+      }
+
+      .section.dark {
+        color: var(--white);
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(180deg, #08080d 0%, #11111a 100%);
+        background-size: 64px 64px, auto;
+      }
+
+      .section-head {
+        width: min(100%, 760px);
+        margin-bottom: 54px;
+      }
+
+      .section-head.center {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .section-kicker {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 15px;
+        color: var(--purple);
+        font-size: 0.82rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .section.dark .section-kicker {
+        color: var(--lime);
+      }
+
+      h2 {
+        margin-bottom: 18px;
+        color: var(--ink);
+        font-size: clamp(2.45rem, 5vw, 4rem);
+        line-height: 1.02;
+        font-weight: 860;
+        letter-spacing: 0;
+      }
+
+      .section.dark h2,
+      .section.dark h3 {
+        color: var(--white);
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: clamp(1.04rem, 1.8vw, 1.22rem);
+        line-height: 1.72;
+      }
+
+      .section.dark .lead,
+      .section.dark p {
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .proof-strip {
+        padding: 28px 0;
+        border-top: 1px solid #ece7f5;
+        border-bottom: 1px solid #ece7f5;
+        background: #ffffff;
+      }
+
+      .proof-track {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+
+      .proof-chip {
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 16px;
+        border: 1px solid #ece7f5;
+        border-radius: 999px;
+        color: var(--ink);
+        background: #fbf9ff;
+        font-weight: 800;
+      }
+
+      .icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--purple);
+        background: #efe3ff;
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 58px;
+        align-items: center;
+      }
+
+      .pain-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 30px;
+      }
+
+      .pain-item {
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        gap: 13px;
+        align-items: start;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--white);
+        box-shadow: 0 12px 38px rgba(16, 9, 35, 0.06);
+      }
+
+      .pain-item strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--ink);
+      }
+
+      .pain-item span {
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .symptom-stack {
+        position: relative;
+        min-height: 510px;
+      }
+
+      .symptom-card {
+        position: absolute;
+        width: min(100%, 430px);
+        padding: 24px;
+        border: 1px solid #ebe5f4;
+        border-radius: 26px;
+        background: #ffffff;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .symptom-card:nth-child(1) {
+        top: 16px;
+        left: 20px;
+        transform: rotate(-2deg);
+      }
+
+      .symptom-card:nth-child(2) {
+        top: 150px;
+        right: 0;
+        transform: rotate(2deg);
+      }
+
+      .symptom-card:nth-child(3) {
+        left: 48px;
+        bottom: 42px;
+        transform: rotate(-1deg);
+      }
+
+      .symptom-card h3 {
+        margin-bottom: 9px;
+        color: var(--ink);
+        font-size: 1.25rem;
+      }
+
+      .symptom-card p {
+        margin-bottom: 18px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .metric-line {
+        height: 9px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #f0edf5;
+      }
+
+      .metric-line span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--purple);
+      }
+
+      .solution-panel {
+        position: relative;
+        padding: 34px;
+        border: 1px solid #eadff7;
+        border-radius: 34px;
+        background: #ffffff;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+      }
+
+      .flow-step {
+        position: relative;
+        min-height: 190px;
+        padding: 18px;
+        border: 1px solid #eee8f7;
+        border-radius: 22px;
+        background:
+          linear-gradient(180deg, rgba(246, 239, 255, 0.68), rgba(255, 255, 255, 0)),
+          #ffffff;
+      }
+
+      .flow-step::after {
+        content: "";
+        position: absolute;
+        top: 47px;
+        right: -16px;
+        width: 18px;
+        height: 2px;
+        background: rgba(104, 23, 244, 0.55);
+      }
+
+      .flow-step:last-child::after {
+        display: none;
+      }
+
+      .flow-step strong {
+        display: block;
+        margin: 16px 0 8px;
+        color: var(--ink);
+        font-size: 1rem;
+      }
+
+      .flow-step span {
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.45;
+      }
+
+      .step-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        color: var(--white);
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.18), transparent 46%),
+          var(--purple);
+        box-shadow: 0 14px 28px rgba(104, 23, 244, 0.2);
+      }
+
+      .flow-step .step-icon {
+        color: var(--white);
+      }
+
+      .step-icon svg {
+        width: 25px;
+        height: 25px;
+        stroke: currentColor;
+        stroke-width: 2.25;
+      }
+
+      .how-grid {
+        display: grid;
+        grid-template-columns: 0.74fr 1.26fr;
+        gap: 34px;
+        align-items: start;
+      }
+
+      .step-tabs {
+        display: grid;
+        gap: 12px;
+      }
+
+      .step-tab {
+        padding: 22px;
+        border: 1px solid #eee8f7;
+        border-radius: 24px;
+        color: var(--graphite);
+        background: #ffffff;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border 180ms ease,
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .step-tab:hover,
+      .step-tab.active {
+        transform: translateY(-2px);
+        border-color: rgba(104, 23, 244, 0.28);
+        box-shadow: var(--soft-shadow);
+      }
+
+      .step-tab small {
+        color: var(--purple);
+        font-weight: 900;
+      }
+
+      .step-tab strong {
+        display: block;
+        margin: 8px 0;
+        color: var(--ink);
+        font-size: 1.22rem;
+      }
+
+      .step-tab span {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .stage-screen {
+        position: sticky;
+        top: 118px;
+        min-height: 570px;
+        padding: 26px;
+        border: 1px solid #eadff7;
+        border-radius: 34px;
+        background:
+          linear-gradient(180deg, #ffffff, #fbf8ff),
+          #ffffff;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .stage {
+        display: none;
+        height: 100%;
+      }
+
+      .stage.active {
+        display: grid;
+        align-content: center;
+        gap: 22px;
+      }
+
+      .stage-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .stage h3 {
+        margin-bottom: 0;
+        color: var(--ink);
+        font-size: clamp(1.7rem, 3vw, 2.3rem);
+        line-height: 1.08;
+      }
+
+      .stage p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.62;
+      }
+
+      .network-demo,
+      .ranking-demo,
+      .market-demo {
+        min-height: 300px;
+        border-radius: 26px;
+        background: #f3e9ff;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .generated-flow-figure {
+        margin: 0;
+        min-height: auto;
+        padding: 0;
+        border: 1px solid rgba(104, 23, 244, 0.12);
+        background: #f7f0ff;
+        box-shadow: 0 18px 48px rgba(104, 23, 244, 0.1);
+      }
+
+      .generated-flow-figure img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 360px;
+        object-fit: cover;
+        border-radius: inherit;
+      }
+
+      .viral-flow-demo {
+        display: grid;
+        align-content: center;
+        gap: 20px;
+        padding: 24px;
+        background:
+          linear-gradient(90deg, rgba(104, 23, 244, 0.08) 1px, transparent 1px),
+          linear-gradient(rgba(104, 23, 244, 0.08) 1px, transparent 1px),
+          #f3e9ff;
+        background-size: 34px 34px;
+      }
+
+      .flow-map {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .flow-card {
+        position: relative;
+        min-height: 170px;
+        display: grid;
+        align-content: space-between;
+        gap: 14px;
+        padding: 16px;
+        border: 1px solid rgba(104, 23, 244, 0.12);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 16px 36px rgba(104, 23, 244, 0.08);
+      }
+
+      .flow-card::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -17px;
+        width: 20px;
+        height: 2px;
+        background: var(--purple);
+      }
+
+      .flow-card::before {
+        content: "";
+        position: absolute;
+        top: calc(50% - 4px);
+        right: -18px;
+        width: 8px;
+        height: 8px;
+        border-top: 2px solid var(--purple);
+        border-right: 2px solid var(--purple);
+        transform: rotate(45deg);
+      }
+
+      .flow-card:last-child::before,
+      .flow-card:last-child::after {
+        display: none;
+      }
+
+      .flow-card-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        color: var(--purple);
+        background: #efe3ff;
+      }
+
+      .flow-card .flow-card-icon {
+        color: var(--purple);
+      }
+
+      .flow-card-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .flow-card strong {
+        display: block;
+        color: var(--ink);
+        font-size: 0.96rem;
+        line-height: 1.2;
+      }
+
+      .flow-card span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.35;
+      }
+
+      .flow-card.highlight {
+        color: var(--white);
+        background:
+          linear-gradient(145deg, rgba(232, 255, 61, 0.16), transparent 42%),
+          var(--purple);
+      }
+
+      .flow-card.highlight .flow-card-icon {
+        color: var(--ink);
+        background: var(--lime);
+      }
+
+      .flow-card.highlight strong,
+      .flow-card.highlight span {
+        color: var(--white);
+      }
+
+      .flow-summary {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: center;
+        padding: 14px 16px;
+        border: 1px solid rgba(104, 23, 244, 0.14);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .flow-summary strong {
+        display: block;
+        color: var(--ink);
+        font-size: 0.95rem;
+      }
+
+      .flow-summary span {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .flow-summary .pill {
+        color: var(--ink);
+        background: var(--lime);
+      }
+
+      .leaderboard {
+        display: grid;
+        gap: 12px;
+        padding: 26px;
+      }
+
+      .leader {
+        display: grid;
+        grid-template-columns: 44px 1fr auto;
+        gap: 14px;
+        align-items: center;
+        min-height: 68px;
+        padding: 10px 14px;
+        border-radius: 18px;
+        background: #ffffff;
+      }
+
+      .leader strong {
+        color: var(--ink);
+      }
+
+      .leader small {
+        color: var(--muted);
+        font-weight: 750;
+      }
+
+      .leader:nth-child(1) {
+        border: 2px solid var(--lime);
+      }
+
+      .store-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        padding: 24px;
+      }
+
+      .reward-card {
+        display: grid;
+        align-content: space-between;
+        min-height: 244px;
+        padding: 18px;
+        border-radius: 22px;
+        background: #ffffff;
+      }
+
+      .reward-card strong {
+        color: var(--ink);
+        font-size: 1.04rem;
+      }
+
+      .reward-card span {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+
+      .reward-card b {
+        color: var(--purple);
+      }
+
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .benefit-card {
+        min-height: 240px;
+        padding: 24px;
+        border: 1px solid #eee8f7;
+        border-radius: 26px;
+        background: #ffffff;
+        box-shadow: 0 16px 44px rgba(16, 9, 35, 0.06);
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--soft-shadow);
+      }
+
+      .benefit-card.wide {
+        grid-column: span 2;
+      }
+
+      .benefit-card h3 {
+        margin: 20px 0 10px;
+        color: var(--ink);
+        font-size: 1.24rem;
+      }
+
+      .benefit-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        line-height: 1.58;
+      }
+
+      .dark-impact {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 58px;
+        align-items: center;
+      }
+
+      .signal-board {
+        position: relative;
+        min-height: 470px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 34px;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+          rgba(255, 255, 255, 0.045);
+        background-size: 38px 38px;
+        overflow: hidden;
+      }
+
+      .signal {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 13px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: rgba(255, 255, 255, 0.86);
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.88rem;
+        font-weight: 850;
+        backdrop-filter: blur(12px);
+      }
+
+      .signal:nth-child(1) {
+        top: 54px;
+        left: 44px;
+      }
+
+      .signal:nth-child(2) {
+        top: 132px;
+        right: 50px;
+      }
+
+      .signal:nth-child(3) {
+        left: 72px;
+        bottom: 120px;
+      }
+
+      .signal:nth-child(4) {
+        right: 72px;
+        bottom: 54px;
+      }
+
+      .big-quote {
+        position: absolute;
+        inset: 145px 70px auto;
+        padding: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(18px);
+      }
+
+      .big-quote p {
+        margin: 0;
+        color: var(--white);
+        font-size: 1.6rem;
+        font-weight: 800;
+        line-height: 1.18;
+      }
+
+      .audience-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+      }
+
+      .audience-card {
+        min-height: 285px;
+        display: grid;
+        align-content: space-between;
+        padding: 20px;
+        border: 1px solid #eee8f7;
+        border-radius: 26px;
+        background: #ffffff;
+        box-shadow: 0 16px 44px rgba(16, 9, 35, 0.06);
+      }
+
+      .audience-scene {
+        height: 96px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background:
+          linear-gradient(135deg, rgba(104, 23, 244, 0.18), transparent 50%),
+          #f6efff;
+        overflow: hidden;
+      }
+
+      .audience-scene::before {
+        content: "";
+        position: absolute;
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        background: rgba(104, 23, 244, 0.1);
+      }
+
+      .audience-icon {
+        position: relative;
+        z-index: 1;
+        width: 56px;
+        height: 56px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        color: var(--purple);
+        background: #ffffff;
+        box-shadow: 0 16px 34px rgba(104, 23, 244, 0.18);
+      }
+
+      .audience-icon svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .audience-spark {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        width: 58px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--lime);
+      }
+
+      .audience-card h3 {
+        margin: 18px 0 8px;
+        color: var(--ink);
+        font-size: 1.12rem;
+      }
+
+      .audience-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.52;
+      }
+
+      .pricing-wrap {
+        display: grid;
+        grid-template-columns: 0.88fr 1.12fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .price-card {
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 34px;
+        background:
+          linear-gradient(140deg, rgba(104, 23, 244, 0.38), transparent 42%),
+          rgba(255, 255, 255, 0.07);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.22);
+      }
+
+      .price {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 18px 0 8px;
+        color: var(--white);
+      }
+
+      .price strong {
+        font-size: clamp(3.4rem, 7vw, 5.2rem);
+        line-height: 0.9;
+        letter-spacing: 0;
+      }
+
+      .price span {
+        color: rgba(255, 255, 255, 0.68);
+        font-weight: 750;
+      }
+
+      .feature-list {
+        display: grid;
+        gap: 13px;
+        margin: 28px 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .feature-list li {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        gap: 10px;
+        align-items: start;
+        color: rgba(255, 255, 255, 0.78);
+        line-height: 1.48;
+      }
+
+      .check {
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--ink);
+        background: var(--lime);
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: 0.72fr 1.28fr;
+        gap: 46px;
+        align-items: start;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .faq-item {
+        border: 1px solid #eee8f7;
+        border-radius: 22px;
+        background: #ffffff;
+        box-shadow: 0 12px 38px rgba(16, 9, 35, 0.04);
+        overflow: hidden;
+      }
+
+      .faq-question {
+        width: 100%;
+        min-height: 72px;
+        display: grid;
+        grid-template-columns: 1fr 36px;
+        gap: 16px;
+        align-items: center;
+        padding: 0 20px 0 24px;
+        border: 0;
+        color: var(--ink);
+        background: transparent;
+        text-align: left;
+        font-weight: 850;
+        cursor: pointer;
+      }
+
+      .faq-question span:last-child {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--purple);
+        background: #efe3ff;
+        font-size: 1.3rem;
+        transition: transform 180ms ease;
+      }
+
+      .faq-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 220ms ease;
+      }
+
+      .faq-answer > div {
+        overflow: hidden;
+      }
+
+      .faq-answer p {
+        margin: 0;
+        padding: 0 24px 22px;
+        color: var(--muted);
+        line-height: 1.62;
+      }
+
+      .faq-item.open .faq-answer {
+        grid-template-rows: 1fr;
+      }
+
+      .faq-item.open .faq-question span:last-child {
+        transform: rotate(45deg);
+      }
+
+      .final-cta {
+        position: relative;
+        padding: 118px 0 70px;
+        color: var(--white);
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(180deg, #6817f4 0%, #230a54 100%);
+        background-size: 54px 54px, auto;
+      }
+
+      .final-layout {
+        display: grid;
+        grid-template-columns: 1fr 0.78fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .final-cta h2 {
+        color: var(--white);
+      }
+
+      .final-cta .lead {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .final-stack {
+        position: relative;
+        min-height: 360px;
+      }
+
+      .final-card {
+        position: absolute;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+      }
+
+      .final-card h3 {
+        margin: 0 0 8px;
+        color: var(--white);
+      }
+
+      .final-card p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.48;
+      }
+
+      .final-card:nth-child(1) {
+        width: 280px;
+        top: 0;
+        right: 24px;
+      }
+
+      .final-card:nth-child(2) {
+        width: 260px;
+        top: 128px;
+        left: 0;
+      }
+
+      .final-card:nth-child(3) {
+        width: 250px;
+        right: 0;
+        bottom: 0;
+      }
+
+      .footer {
+        padding: 34px 0;
+        color: rgba(255, 255, 255, 0.7);
+        background: #08080d;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .footer .brand {
+        color: var(--white);
+      }
+
+      .footer .brand-logo {
+        filter: none;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        font-size: 0.92rem;
+        font-weight: 750;
+      }
+
+      .mobile-cta {
+        position: fixed;
+        z-index: 48;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        display: none;
+        opacity: 0;
+        transform: translateY(18px);
+        pointer-events: none;
+        transition:
+          opacity 180ms ease,
+          transform 180ms ease;
+      }
+
+      .mobile-cta .btn {
+        width: 100%;
+      }
+
+      .mobile-cta.visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 620ms ease,
+          transform 620ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1080px) {
+        .nav-links {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: grid;
+        }
+
+        .navbar.open {
+          border-radius: 30px;
+          align-items: flex-start;
+        }
+
+        .navbar.open .nav-links {
+          position: absolute;
+          top: calc(100% + 10px);
+          left: 16px;
+          right: 16px;
+          display: grid;
+          padding: 12px;
+          border: 1px solid var(--line);
+          border-radius: 24px;
+          background: rgba(255, 255, 255, 0.96);
+          box-shadow: var(--soft-shadow);
+        }
+
+        .proof-track,
+        .flow,
+        .benefit-grid,
+        .audience-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .flow-step::after {
+          display: none;
+        }
+
+        .problem-grid,
+        .how-grid,
+        .dark-impact,
+        .pricing-wrap,
+        .faq-grid,
+        .final-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .stage-screen {
+          position: relative;
+          top: auto;
+        }
+
+        .audience-grid {
+          gap: 14px;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .container {
+          width: min(calc(100% - 28px), var(--container));
+        }
+
+        .navbar {
+          min-height: 62px;
+          padding: 8px 8px 8px 14px;
+        }
+
+        .brand-logo {
+          width: 104px;
+        }
+
+        .nav-actions > .btn {
+          display: none;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 128px 0 64px;
+        }
+
+        h1 {
+          font-size: clamp(2.7rem, 12.4vw, 3.45rem);
+        }
+
+        .hero-copy {
+          font-size: 1.05rem;
+        }
+
+        .hero-visual {
+          min-height: auto;
+          margin-top: 42px;
+        }
+
+        .dashboard {
+          padding: 10px;
+          border-radius: 26px;
+        }
+
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+          padding: 12px;
+        }
+
+        .campaign-card {
+          min-height: 290px;
+        }
+
+        .float-card,
+        .connection-lines {
+          display: none;
+        }
+
+        .proof-track,
+        .flow,
+        .benefit-grid,
+        .audience-grid,
+        .store-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .proof-strip {
+          padding: 22px 0;
+        }
+
+        .proof-track {
+          justify-items: center;
+          gap: 12px;
+        }
+
+        .proof-chip {
+          width: min(100%, 320px);
+          justify-content: center;
+          text-align: center;
+          padding: 0 18px;
+        }
+
+        .benefit-card:nth-child(5) {
+          order: 6;
+        }
+
+        .benefit-card:nth-child(6) {
+          order: 5;
+        }
+
+        .benefit-card.wide {
+          grid-column: auto;
+        }
+
+        .section {
+          padding: 82px 0;
+        }
+
+        .section-head {
+          margin-bottom: 36px;
+        }
+
+        h2 {
+          font-size: clamp(2.25rem, 10vw, 3rem);
+        }
+
+        .symptom-stack {
+          min-height: auto;
+          display: grid;
+          gap: 14px;
+        }
+
+        .symptom-card {
+          position: relative;
+          width: 100%;
+          inset: auto !important;
+          transform: none !important;
+        }
+
+        .solution-panel {
+          padding: 18px;
+          border-radius: 26px;
+        }
+
+        .stage-screen {
+          min-height: auto;
+          padding: 18px;
+          border-radius: 26px;
+        }
+
+        .network-demo,
+        .ranking-demo,
+        .market-demo {
+          min-height: 360px;
+        }
+
+        .generated-flow-figure {
+          min-height: auto;
+          background: #f7f0ff;
+        }
+
+        .generated-flow-figure img {
+          height: auto;
+          min-height: 0;
+          object-fit: contain;
+        }
+
+        .viral-flow-demo {
+          min-height: auto;
+          padding: 16px;
+        }
+
+        .flow-map {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .flow-card {
+          min-height: 128px;
+          grid-template-columns: 46px 1fr;
+          align-content: center;
+          align-items: center;
+        }
+
+        .flow-card::after {
+          top: auto;
+          right: auto;
+          left: 39px;
+          bottom: -14px;
+          width: 2px;
+          height: 16px;
+        }
+
+        .flow-card::before {
+          top: auto;
+          right: auto;
+          left: 35px;
+          bottom: -16px;
+          transform: rotate(135deg);
+        }
+
+        .flow-summary {
+          grid-template-columns: 1fr;
+        }
+
+        .dark-impact {
+          gap: 34px;
+        }
+
+        .signal-board {
+          min-height: 520px;
+        }
+
+        .big-quote {
+          inset: 150px 18px auto;
+        }
+
+        .pricing-wrap {
+          gap: 30px;
+        }
+
+        .price-card {
+          padding: 22px;
+        }
+
+        .final-cta {
+          padding: 86px 0 70px;
+        }
+
+        .final-stack {
+          min-height: 520px;
+        }
+
+        .final-card:nth-child(1),
+        .final-card:nth-child(2),
+        .final-card:nth-child(3) {
+          width: auto;
+          left: 0;
+          right: 0;
+        }
+
+        .final-card:nth-child(1) {
+          top: 0;
+        }
+
+        .final-card:nth-child(2) {
+          top: 172px;
+        }
+
+        .final-card:nth-child(3) {
+          bottom: 0;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .mobile-cta {
+          display: block;
+        }
+
+        body {
+          padding-bottom: 74px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="nav-shell">
+        <nav class="navbar" aria-label="Navegação principal">
+          <a class="brand" href="#top" aria-label="Up Link">
+            <img class="brand-logo" src="assets/up-link-logo-black.png" alt="Up Link" />
+          </a>
+          <div class="nav-links" id="navLinks">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#beneficios">Benefícios</a>
+            <a href="#para-quem">Para quem é</a>
+            <a href="#preco">Preço</a>
+          </div>
+          <div class="nav-actions">
+            <a class="btn dark" href="https://wa.me/SEU_NUMERO_AQUI" aria-label="Falar no WhatsApp">
+              <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12.04 2C6.58 2 2.14 6.44 2.14 11.9c0 1.75.46 3.46 1.34 4.96L2 22l5.27-1.38a9.86 9.86 0 0 0 4.77 1.22h.01c5.46 0 9.9-4.44 9.9-9.9C21.95 6.46 17.5 2 12.04 2Zm0 18.16h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.55 3.7-8.25 8.26-8.25a8.2 8.2 0 0 1 5.84 2.42 8.2 8.2 0 0 1 2.42 5.86c0 4.54-3.71 8.23-8.27 8.23Zm4.53-6.17c-.25-.12-1.47-.73-1.7-.81-.23-.08-.4-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.23 3.74.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.16-.48-.28Z"
+                ></path>
+              </svg>
+              WhatsApp
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16"></path>
+                <path d="M4 12h16"></path>
+                <path d="M4 17h16"></path>
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="container hero-inner">
+            <span class="eyebrow reveal">Campanhas virais para marcas que querem criar comunidade</span>
+            <h1 class="reveal">
+              Conecte pessoas, construa comunidade e <span class="text-gradient">amplifique a voz</span> da sua marca
+            </h1>
+            <p class="hero-copy reveal">
+              Com a Up Link, sua marca cria campanhas virais, engaja a audiência com gamificação e transforma seguidores
+              em embaixadores. A venda vem como consequência natural da conexão.
+            </p>
+            <div class="hero-ctas reveal">
+              <a class="btn" href="https://wa.me/SEU_NUMERO_AQUI">
+                Quero conectar minha marca
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </a>
+              <a class="btn light" href="#como-funciona">Ver como funciona</a>
+            </div>
+            <p class="cta-note reveal">Planos a partir de R$ 39,00/mês. Atendimento direto pelo WhatsApp.</p>
+
+            <div class="hero-visual reveal" aria-label="Mockup da plataforma Up Link">
+              <svg class="connection-lines" viewBox="0 0 1120 520" aria-hidden="true">
+                <path d="M126 120 C 280 40, 430 82, 560 190 S 865 328, 1010 138" fill="none" stroke="#6817F4" stroke-width="2"></path>
+                <path d="M165 440 C 305 290, 470 370, 560 255 S 760 120, 930 360" fill="none" stroke="#8B22F4" stroke-width="2"></path>
+                <path d="M70 290 C 240 210, 420 500, 620 350 S 830 190, 1080 280" fill="none" stroke="#E8FF3D" stroke-width="3"></path>
+              </svg>
+
+              <div class="float-card one">
+                <strong>+ alcance</strong>
+                <span>pessoas compartilhando</span>
+              </div>
+              <div class="float-card two">
+                <strong>ranking ativo</strong>
+                <span>participantes em movimento</span>
+              </div>
+              <div class="float-card three">
+                <strong>benefícios</strong>
+                <span>pontos viram oportunidades</span>
+              </div>
+
+              <div class="dashboard">
+                <div class="dashboard-window">
+                  <div class="window-top">
+                    <div class="window-dots"><i></i><i></i><i></i></div>
+                    <div class="window-title">Campanha Up Link em andamento</div>
+                    <span class="pill">Viral</span>
+                  </div>
+                  <div class="dashboard-grid">
+                    <article class="campaign-card">
+                      <span class="mock-label"><i></i> Campanha ativa</span>
+                      <h3>Indique, pontue e desbloqueie benefícios</h3>
+                      <p>Uma experiência simples para tirar sua audiência do modo passivo e colocar sua marca em circulação.</p>
+                      <div class="progress-wrap">
+                        <div class="progress-row"><span>Participação da comunidade</span><span>74%</span></div>
+                        <div class="bar"><span style="width: 74%"></span></div>
+                      </div>
+                    </article>
+                    <div class="side-stack">
+                      <article class="ranking-card">
+                        <h4>Ranking <span class="pill">Ao vivo</span></h4>
+                        <div class="rank-list">
+                          <div class="rank-item"><span class="avatar">1</span><span>Ana</span><span class="points">920 pts</span></div>
+                          <div class="rank-item"><span class="avatar">2</span><span>Rafa</span><span class="points">780 pts</span></div>
+                          <div class="rank-item"><span class="avatar">3</span><span>Lia</span><span class="points">640 pts</span></div>
+                        </div>
+                      </article>
+                      <article class="market-card">
+                        <h4>Marketplace <span class="pill">Benefício</span></h4>
+                        <div class="market-row">
+                          <span class="reward-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M20 12v8H4v-8"></path>
+                              <path d="M2 7h20v5H2z"></path>
+                              <path d="M12 22V7"></path>
+                              <path d="M12 7H7.5a2.5 2.5 0 1 1 2-4c1.1 1.3 2.5 4 2.5 4Z"></path>
+                              <path d="M12 7h4.5a2.5 2.5 0 1 0-2-4C13.4 4.3 12 7 12 7Z"></path>
+                            </svg>
+                          </span>
+                          <span><strong>Troca por desconto</strong><span>O engajamento continua até a compra.</span></span>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="proof-strip" aria-label="Recursos da plataforma">
+          <div class="container proof-track">
+            <div class="proof-chip"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 12h16"></path><path d="m14 6 6 6-6 6"></path><path d="M4 6h6"></path><path d="M4 18h6"></path></svg></span>Campanhas virais</div>
+            <div class="proof-chip"><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 12h12a4 4 0 0 1 3.8 5.2l-.45 1.42A2.9 2.9 0 0 1 16.6 20L14 17h-4l-2.6 3a2.9 2.9 0 0 1-4.75-1.38L2.2 17.2A4 4 0 0 1 6 12Z"></path><path d="M8 15v2"></path><path d="M7 16h2"></path><path d="M15.5 16h.01"></path><path d="M18 15h.01"></path><path d="M9 12V9a3 3 0 0 1 6 0v3"></path></svg></span>Gamificação</div>
+            <div class="proof-chip"><span class="icon"><svg viewBox="0 0 24 24"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"></path><path d="M5 6H3v2a4 4 0 0 0 4 4"></path><path d="M19 6h2v2a4 4 0 0 1-4 4"></path></svg></span>Ranking</div>
+            <div class="proof-chip"><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span>Marketplace</div>
+            <div class="proof-chip"><span class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5Z"></path></svg></span>WhatsApp</div>
+          </div>
+        </section>
+
+        <section class="section" id="problema">
+          <div class="container problem-grid">
+            <div class="reveal">
+              <span class="section-kicker">O problema</span>
+              <h2>Vender antes de conectar está ficando cada vez mais difícil</h2>
+              <p class="lead">
+                As pessoas não querem apenas receber ofertas. Elas querem participar, confiar e se identificar com marcas
+                que entregam valor. Quando sua audiência não se envolve, o alcance cai, a autoridade enfraquece e a venda
+                fica mais distante.
+              </p>
+              <div class="pain-list">
+                <div class="pain-item"><span class="icon"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span><span><strong>Seguidores passivos</strong>O público vê o conteúdo, mas quase não compartilha ou defende a marca.</span></div>
+                <div class="pain-item"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-5 5"></path></svg></span><span><strong>Alcance travado</strong>A marca depende de anúncios e posts isolados para aparecer.</span></div>
+              </div>
+            </div>
+            <div class="symptom-stack reveal">
+              <article class="symptom-card">
+                <h3>Baixo engajamento</h3>
+                <p>O conteúdo chega, mas não vira movimento de comunidade.</p>
+                <div class="metric-line"><span style="width: 34%"></span></div>
+              </article>
+              <article class="symptom-card">
+                <h3>Autoridade frágil</h3>
+                <p>Sem participação, a marca perde contexto e confiança.</p>
+                <div class="metric-line"><span style="width: 46%"></span></div>
+              </article>
+              <article class="symptom-card">
+                <h3>Venda distante</h3>
+                <p>A oferta aparece antes de a relação estar pronta para acontecer.</p>
+                <div class="metric-line"><span style="width: 28%"></span></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section lilac" id="solucao">
+          <div class="container">
+            <div class="section-head center reveal">
+              <span class="section-kicker">A solução</span>
+              <h2>A Up Link transforma campanhas em comunidades ativas</h2>
+              <p class="lead">
+                Nossa plataforma ajuda sua marca a criar campanhas virais que atraem audiência, incentivam
+                compartilhamentos e geram engajamento real. Cada participante pode se tornar parte do crescimento da sua marca.
+              </p>
+            </div>
+            <div class="solution-panel reveal">
+              <div class="flow">
+                <article class="flow-step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"></path><path d="M4 5h10l1 3h5v9H4"></path><path d="M4 13h11"></path></svg></span><strong>Campanha</strong><span>Crie um motivo claro para a audiência participar.</span></article>
+                <article class="flow-step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 3.9"></path><path d="m15.4 6.6-6.8 3.9"></path></svg></span><strong>Compartilhamento</strong><span>Pessoas fazem a marca circular por redes de confiança.</span></article>
+                <article class="flow-step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"></circle><circle cx="15" cy="15" r="5"></circle><path d="M9 6v6"></path><path d="M6 9h6"></path><path d="M15 12v6"></path><path d="M12 15h6"></path></svg></span><strong>Pontos</strong><span>A gamificação recompensa ação, indicação e participação.</span></article>
+                <article class="flow-step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"></path><path d="M5 6H3v2a4 4 0 0 0 4 4"></path><path d="M19 6h2v2a4 4 0 0 1-4 4"></path></svg></span><strong>Ranking</strong><span>O progresso fica visível e estimula continuidade.</span></article>
+                <article class="flow-step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8"></path><path d="M2 7h20v5H2z"></path><path d="M12 22V7"></path><path d="M12 7H7.5a2.5 2.5 0 1 1 2-4c1.1 1.3 2.5 4 2.5 4Z"></path><path d="M12 7h4.5a2.5 2.5 0 1 0-2-4C13.4 4.3 12 7 12 7Z"></path></svg></span><strong>Benefícios</strong><span>Pontos podem virar prêmios, descontos e recompensas.</span></article>
+                <article class="flow-step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 14H5L6 7Z"></path><path d="M9 7a3 3 0 0 1 6 0"></path><path d="m9 14 2 2 4-4"></path></svg></span><strong>Compra natural</strong><span>A venda aparece como continuidade do relacionamento.</span></article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="como-funciona">
+          <div class="container">
+            <div class="section-head reveal">
+              <span class="section-kicker">Como funciona</span>
+              <h2>Um ciclo simples para crescer com conexão</h2>
+              <p class="lead">A Up Link organiza campanha, gamificação e benefícios em uma jornada clara para sua audiência participar.</p>
+            </div>
+            <div class="how-grid">
+              <div class="step-tabs reveal" role="tablist" aria-label="Etapas da Up Link">
+                <button class="step-tab active" type="button" data-stage="1"><small>01</small><strong>Atrair audiência</strong><span>Campanhas virais colocam a marca em movimento com clientes, influenciadores e participantes.</span></button>
+                <button class="step-tab" type="button" data-stage="2"><small>02</small><strong>Construir comunidade</strong><span>Pontos, ranking e progresso tiram a audiência do modo passivo.</span></button>
+                <button class="step-tab" type="button" data-stage="3"><small>03</small><strong>Gerar vendas naturalmente</strong><span>O marketplace transforma engajamento em benefícios e oportunidades de compra.</span></button>
+              </div>
+              <div class="stage-screen reveal">
+                <article class="stage active" data-stage-panel="1">
+                  <div class="stage-top"><h3>Sua campanha circula pelas pessoas certas</h3><span class="pill">Alcance</span></div>
+                  <p>Participantes compartilham a campanha, convidam novas pessoas e ajudam a ampliar a voz da marca com contexto.</p>
+                  <figure class="network-demo generated-flow-figure">
+                    <img
+                      src="assets/up-link-viral-flow-mockup.png"
+                      alt="Mockup da Up Link mostrando campanha, rede de participantes, pontos, ranking e benefício desbloqueado"
+                    />
+                  </figure>
+                </article>
+                <article class="stage" data-stage-panel="2">
+                  <div class="stage-top"><h3>Participação vira progresso visível</h3><span class="pill">Ranking</span></div>
+                  <p>A gamificação incentiva pontos, compartilhamentos e recorrência sem transformar a comunicação em venda agressiva.</p>
+                  <div class="ranking-demo">
+                    <div class="leaderboard">
+                      <div class="leader"><span class="avatar">1</span><span><strong>Cliente embaixador</strong><br /><small>Indicações e interações</small></span><b>1.240 pts</b></div>
+                      <div class="leader"><span class="avatar">2</span><span><strong>Influenciador local</strong><br /><small>Compartilhamentos</small></span><b>980 pts</b></div>
+                      <div class="leader"><span class="avatar">3</span><span><strong>Participante ativo</strong><br /><small>Missões completadas</small></span><b>760 pts</b></div>
+                    </div>
+                  </div>
+                </article>
+                <article class="stage" data-stage-panel="3">
+                  <div class="stage-top"><h3>Benefícios aproximam a compra</h3><span class="pill">Marketplace</span></div>
+                  <p>Prêmios, descontos e recompensas criam uma ponte entre relacionamento e oportunidade comercial.</p>
+                  <div class="market-demo">
+                    <div class="store-grid">
+                      <div class="reward-card"><span class="reward-icon"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8"></path><path d="M2 7h20v5H2z"></path></svg></span><strong>Prêmio da campanha</strong><span>Troca por pontos acumulados.</span><b>900 pts</b></div>
+                      <div class="reward-card"><span class="reward-icon"><svg viewBox="0 0 24 24"><path d="m19 5-14 14"></path><circle cx="7" cy="7" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg></span><strong>Desconto especial</strong><span>Incentivo para comprar com contexto.</span><b>650 pts</b></div>
+                      <div class="reward-card"><span class="reward-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20"></path><path d="M5 7h14"></path><path d="M5 17h14"></path></svg></span><strong>Benefício VIP</strong><span>Experiência para comunidade ativa.</span><b>1.100 pts</b></div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section lilac" id="beneficios">
+          <div class="container">
+            <div class="section-head center reveal">
+              <span class="section-kicker">Benefícios</span>
+              <h2>Mais alcance, mais autoridade e uma comunidade falando por você</h2>
+            </div>
+            <div class="benefit-grid">
+              <article class="benefit-card wide reveal"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"></path><path d="M14 7h7v7"></path></svg></span><h3>Amplia o alcance da marca</h3><p>Campanhas compartilháveis ajudam sua mensagem a circular por pessoas que já confiam umas nas outras.</p></article>
+              <article class="benefit-card reveal"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 7l8 4 8-4-8-4Z"></path><path d="m4 11 8 4 8-4"></path><path d="m4 15 8 4 8-4"></path></svg></span><h3>Construa autoridade</h3><p>A participação reforça presença, valor e reconhecimento da marca.</p></article>
+              <article class="benefit-card reveal"><span class="icon"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0-2.8-4"></path><path d="M6 15a3 3 0 1 0 2.8 4"></path><path d="M15 6 9 18"></path></svg></span><h3>Estimule indicações</h3><p>Seguidores e clientes passam a participar da expansão do negócio.</p></article>
+              <article class="benefit-card reveal"><span class="icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2"></path><circle cx="12" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M2 21v-2a4 4 0 0 1 3-3.87"></path></svg></span><h3>Crie comunidade</h3><p>A audiência deixa de assistir de longe e passa a participar.</p></article>
+              <article class="benefit-card wide reveal"><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span><h3>Gere oportunidades de venda de forma natural</h3><p>O marketplace conecta pontos, benefícios e compra como continuidade do relacionamento criado na campanha.</p></article>
+              <article class="benefit-card reveal"><span class="icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path></svg></span><h3>Serve para diferentes marcas</h3><p>Funciona para negócios locais, digitais, empreendedores e influenciadores.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section dark">
+          <div class="container dark-impact">
+            <div class="reveal">
+              <span class="section-kicker">Movimento de marca</span>
+              <h2>Sua marca não precisa falar sozinha</h2>
+              <p class="lead">
+                Quando as pessoas participam, compartilham e recebem benefícios, sua marca ganha alcance, contexto e
+                confiança. A Up Link cria a estrutura para transformar esse movimento em comunidade.
+              </p>
+              <a class="btn lime" href="https://wa.me/SEU_NUMERO_AQUI">Quero criar esse movimento</a>
+            </div>
+            <div class="signal-board reveal">
+              <span class="signal"><i></i> alcance</span>
+              <span class="signal"><i></i> participação</span>
+              <span class="signal"><i></i> comunidade</span>
+              <span class="signal"><i></i> benefícios</span>
+              <div class="big-quote">
+                <p>Primeiro você conecta. Depois, a venda acontece de forma natural.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="para-quem">
+          <div class="container">
+            <div class="section-head center reveal">
+              <span class="section-kicker">Para quem é</span>
+              <h2>Feito para quem quer crescer criando conexão real</h2>
+            </div>
+            <div class="audience-grid">
+              <article class="audience-card reveal">
+                <div>
+                  <div class="audience-scene">
+                    <span class="audience-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m3 9 2-5h14l2 5"></path>
+                        <path d="M5 9v11h14V9"></path>
+                        <path d="M9 20v-6h6v6"></path>
+                        <path d="M3 9h18"></path>
+                      </svg>
+                    </span>
+                    <span class="audience-spark"></span>
+                  </div>
+                  <h3>Microempresários</h3>
+                </div>
+                <p>A Up Link ajuda você a ganhar visibilidade e fazer sua marca circular.</p>
+              </article>
+              <article class="audience-card reveal">
+                <div>
+                  <div class="audience-scene">
+                    <span class="audience-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 6V5a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"></path>
+                        <path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"></path>
+                        <path d="M4 13h16"></path>
+                        <path d="M12 12v2"></path>
+                      </svg>
+                    </span>
+                    <span class="audience-spark"></span>
+                  </div>
+                  <h3>Empreendedores</h3>
+                </div>
+                <p>A Up Link ajuda você a fortalecer autoridade sem depender só de venda direta.</p>
+              </article>
+              <article class="audience-card reveal">
+                <div>
+                  <div class="audience-scene">
+                    <span class="audience-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                        <path d="M8 20h8"></path>
+                        <path d="M12 16v4"></path>
+                        <path d="M8 9h8"></path>
+                        <path d="M8 12h5"></path>
+                      </svg>
+                    </span>
+                    <span class="audience-spark"></span>
+                  </div>
+                  <h3>Negócios digitais</h3>
+                </div>
+                <p>A Up Link ajuda você a ativar sua base e criar campanhas compartilháveis.</p>
+              </article>
+              <article class="audience-card reveal">
+                <div>
+                  <div class="audience-scene">
+                    <span class="audience-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m3 11 18-5v12L3 13v-2Z"></path>
+                        <path d="M11 14a4 4 0 0 1-4 4H6"></path>
+                        <path d="M17 8v8"></path>
+                      </svg>
+                    </span>
+                    <span class="audience-spark"></span>
+                  </div>
+                  <h3>Influenciadores</h3>
+                </div>
+                <p>A Up Link ajuda você a transformar audiência em comunidade participante.</p>
+              </article>
+              <article class="audience-card reveal">
+                <div>
+                  <div class="audience-scene">
+                    <span class="audience-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-8 0v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M2 21v-2a4 4 0 0 1 3-3.87"></path>
+                      </svg>
+                    </span>
+                    <span class="audience-spark"></span>
+                  </div>
+                  <h3>Marcas em crescimento</h3>
+                </div>
+                <p>A Up Link ajuda você a transformar seguidores em defensores da marca.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section dark" id="preco">
+          <div class="container pricing-wrap">
+            <div class="reveal">
+              <span class="section-kicker">Oferta</span>
+              <h2>Comece a construir sua comunidade por R$ 39,00/mês</h2>
+              <p class="lead">
+                Tenha acesso à plataforma Up Link e comece a criar campanhas pensadas para atrair audiência, incentivar
+                participação e gerar vendas como consequência de uma comunidade mais engajada.
+              </p>
+            </div>
+            <article class="price-card reveal">
+              <span class="mock-label"><i></i> Acesso Up Link</span>
+              <div class="price"><strong>R$ 39</strong><span>,00/mês</span></div>
+              <p>Plano simples para marcas que querem iniciar campanhas virais com gamificação e benefícios.</p>
+              <ul class="feature-list">
+                <li><span class="check">✓</span><span>Acesso à plataforma Up Link</span></li>
+                <li><span class="check">✓</span><span>Criação de campanhas virais</span></li>
+                <li><span class="check">✓</span><span>Gamificação com pontos e ranking</span></li>
+                <li><span class="check">✓</span><span>Direcionamento para marketplace de benefícios</span></li>
+                <li><span class="check">✓</span><span>Contato e suporte pelo WhatsApp</span></li>
+              </ul>
+              <a class="btn lime" href="https://wa.me/SEU_NUMERO_AQUI">Falar com a Up Link no WhatsApp</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="section lilac" id="faq">
+          <div class="container faq-grid">
+            <div class="reveal">
+              <span class="section-kicker">FAQ</span>
+              <h2>Perguntas frequentes</h2>
+              <p class="lead">Respostas diretas para entender se a Up Link combina com o momento da sua marca.</p>
+            </div>
+            <div class="faq-list reveal">
+              <article class="faq-item open"><button class="faq-question" type="button"><span>O que é a Up Link?</span><span>+</span></button><div class="faq-answer"><div><p>A Up Link é uma plataforma para criar campanhas virais, engajar participantes com gamificação e aproximar sua audiência de benefícios e oportunidades de compra.</p></div></div></article>
+              <article class="faq-item"><button class="faq-question" type="button"><span>A Up Link serve para negócios pequenos?</span><span>+</span></button><div class="faq-answer"><div><p>Sim. A proposta foi pensada para microempresários, negócios locais, marcas digitais, empreendedores e influenciadores que querem ativar uma audiência existente.</p></div></div></article>
+              <article class="faq-item"><button class="faq-question" type="button"><span>Preciso ter muitos seguidores para usar?</span><span>+</span></button><div class="faq-answer"><div><p>Não. Ter uma base ajuda, mas o foco é criar participação real. Mesmo comunidades menores podem gerar movimento quando existe incentivo claro para compartilhar.</p></div></div></article>
+              <article class="faq-item"><button class="faq-question" type="button"><span>Como funcionam os pontos e rankings?</span><span>+</span></button><div class="faq-answer"><div><p>Os participantes acumulam pontos ao participar e divulgar campanhas. O ranking mostra o progresso e incentiva novas interações.</p></div></div></article>
+              <article class="faq-item"><button class="faq-question" type="button"><span>Como o marketplace ajuda nas vendas?</span><span>+</span></button><div class="faq-answer"><div><p>O marketplace permite conectar pontos a prêmios, descontos e benefícios. Assim, a compra surge como continuidade da relação criada pela campanha.</p></div></div></article>
+              <article class="faq-item"><button class="faq-question" type="button"><span>A venda acontece dentro da plataforma?</span><span>+</span></button><div class="faq-answer"><div><p>A Up Link cria o caminho de engajamento e direcionamento. O fluxo comercial final pode ser ajustado conforme a operação da sua marca.</p></div></div></article>
+              <article class="faq-item"><button class="faq-question" type="button"><span>O contato é feito pelo WhatsApp?</span><span>+</span></button><div class="faq-answer"><div><p>Sim. Os CTAs da página estão preparados para receber o link oficial do WhatsApp da Up Link.</p></div></div></article>
+              <article class="faq-item"><button class="faq-question" type="button"><span>Quanto custa?</span><span>+</span></button><div class="faq-answer"><div><p>O preço informado para a oferta atual é R$ 39,00 por mês.</p></div></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="final-cta">
+          <div class="container final-layout">
+            <div class="reveal">
+              <span class="eyebrow">Up!Link</span>
+              <h2>Conecte primeiro. Venda como consequência.</h2>
+              <p class="lead">
+                Crie campanhas que colocam sua marca em movimento, ativam sua audiência e transformam participantes em embaixadores.
+              </p>
+              <a class="btn lime" href="https://wa.me/SEU_NUMERO_AQUI">Quero conectar minha marca</a>
+            </div>
+            <div class="final-stack reveal">
+              <article class="final-card"><h3>Campanha</h3><p>Um convite simples para a audiência participar e compartilhar.</p></article>
+              <article class="final-card"><h3>Pontos e ranking</h3><p>Progresso visível para manter a comunidade ativa.</p></article>
+              <article class="final-card"><h3>Benefícios</h3><p>Recompensas que aproximam relacionamento e compra.</p></article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <a class="brand" href="#top" aria-label="Up Link">
+            <img class="brand-logo" src="assets/up-link-logo-white.png" alt="Up Link" />
+          </a>
+          <span>Campanhas virais para marcas que querem criar comunidade.</span>
+          <div class="footer-links">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#beneficios">Benefícios</a>
+            <a href="#preco">Preço</a>
+            <a href="https://wa.me/SEU_NUMERO_AQUI">WhatsApp</a>
+          </div>
+        </div>
+      </footer>
+
+      <div class="mobile-cta">
+        <a class="btn" href="https://wa.me/SEU_NUMERO_AQUI">Quero conectar minha marca</a>
+      </div>
+    </div>
+
+    <script>
+      const navbar = document.querySelector(".navbar");
+      const menuToggle = document.querySelector(".menu-toggle");
+      const mobileCta = document.querySelector(".mobile-cta");
+      const navLinks = document.querySelectorAll(".nav-links a");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navbar.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navbar.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const tabs = document.querySelectorAll(".step-tab");
+      const panels = document.querySelectorAll("[data-stage-panel]");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const stage = tab.dataset.stage;
+          tabs.forEach((item) => item.classList.toggle("active", item === tab));
+          panels.forEach((panel) => panel.classList.toggle("active", panel.dataset.stagePanel === stage));
+        });
+      });
+
+      document.querySelectorAll(".faq-question").forEach((question) => {
+        question.addEventListener("click", () => {
+          question.closest(".faq-item").classList.toggle("open");
+        });
+      });
+
+      const syncMobileCta = () => {
+        mobileCta.classList.toggle("visible", window.matchMedia("(max-width: 820px)").matches && window.scrollY > 620);
+      };
+
+      window.addEventListener("scroll", syncMobileCta, { passive: true });
+      window.addEventListener("resize", syncMobileCta);
+      syncMobileCta();
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+    </script>
+  </body>
+</html>
